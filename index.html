@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Iqra School Urdu Almel — English & Urdu medium education from LKG to 10th.">
+  <title>Iqra School Urdu Almel</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy-900:#001021;
+      --navy-800:#042b6b;
+      --teal:#0ea5a4;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --card-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      --radius:14px;
+      --maxw:1200px;
+    }
+
+    /* reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;scroll-behavior:smooth}
+    body{
+      font-family:'Poppins',sans-serif;
+      /* higher-resolution educational photo + subtle gradient overlay */
+      /* lighter gradient for clearer hero background */
+      background:
+        linear-gradient(rgba(2,6,23,0.28), rgba(4,12,30,0.22)),
+        url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=2400&q=90&ixlib=rb-4.0.3&s=0d0b0a7db2b1bb0b6d7f6b8d6c4a2f45') center/cover no-repeat;
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      overflow-x:hidden;
+      margin:0;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* (removed fixed overlay) */
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.25));backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:12px;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#022; font-weight:700;font-size:18px}
+    .brand h4{font-size:16px;margin:0}
+    .brand p{font-size:12px;color:var(--muted);margin:0}
+
+    .nav-links{display:flex;gap:18px}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;transition:all .25s ease}
+    .nav-links a:hover{color:#01161a;background:linear-gradient(90deg, rgba(14,165,164,0.12), rgba(99,102,241,0.08));transform:translateY(-2px)}
+
+    /* HERO */
+    header.hero{min-height:78vh;display:grid;place-items:center;padding:36px 0;position:relative;z-index:1}
+    .hero-grid{display:grid;grid-template-columns:1fr 460px;gap:40px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));backdrop-filter:blur(8px);padding:28px;border-radius:16px;box-shadow:0 24px 60px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
+    .hero-title{font-size:48px;line-height:1.02;margin:0;color:#fff;font-weight:700}
+    .hero-title .accent{background:linear-gradient(90deg,#bff0ef,var(--muted));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero-sub{color:var(--muted);margin-top:14px;font-size:18px;max-width:680px}
+    .hero-cta{margin-top:22px;display:flex;gap:14px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:700;transition:transform .18s ease,box-shadow .18s ease}
+    .btn.primary{background:linear-gradient(135deg,var(--teal),#38bdf8);color:#022;box-shadow:0 12px 30px rgba(14,165,164,0.14)}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06)}
+    .btn:hover{transform:translateY(-4px)}
+
+    .hero-ill{width:100%;max-width:460px;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px rgba(2,6,23,0.75);transition:transform .35s cubic-bezier(.2,.9,.2,1),filter .35s ease}
+    .hero-ill img{display:block;width:100%;height:100%;object-fit:cover}
+    .hero-ill:hover{transform:translateY(-8px);filter:brightness(1.03) saturate(1.05)}
+
+    /* SECTIONS */
+    section{padding:72px 0}
+    /* solid dark backgrounds for lower sections */
+    .section-dark{background:linear-gradient(180deg, rgba(2,6,23,0.96), rgba(2,6,23,0.96));padding:56px 0;border-radius:10px}
+    h2.section-title{color:var(--teal);margin:0 0 18px 0}
+
+    /* CHAIRMAN */
+    .chairman{display:flex;gap:36px;align-items:center}
+    .chairman .photo{width:360px;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(2,6,23,0.75);border:1px solid rgba(255,255,255,0.03)}
+    .chairman .content p{color:var(--muted);max-width:720px}
+    .card-glass{margin-top:20px;padding:20px;border-radius:12px;background:var(--glass);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.03)}
+
+    /* WHY CHOOSE US */
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+    .why-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:20px;border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,0.45);transition:transform .22s ease,box-shadow .22s ease;min-height:150px}
+    .why-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .why-icon{width:48px;height:48px;border-radius:10px;background:rgba(14,165,164,0.12);display:flex;align-items:center;justify-content:center;color:var(--teal);margin-bottom:12px}
+    .why-card h3{margin:0 0 8px 0;font-size:16px}
+    .why-card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* ACADEMICS */
+    .academics{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+    .academics .info{flex:1;min-width:260px}
+    .academics .list{background:var(--glass);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .academics ul{list-style:none;padding-left:0;margin:0}
+    .academics li{padding:8px 0;color:var(--muted)}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
+    form{display:grid;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);color:inherit}
+    input:focus,textarea:focus{outline:none;box-shadow:0 6px 24px rgba(14,165,164,0.08);border-color:rgba(14,165,164,0.28)}
+    textarea{min-height:120px}
+    .contact-info{background:transparent;padding:12px;border-radius:10px}
+    .contact-info .phone{font-size:20px;font-weight:700;color:#fff;margin-top:6px}
+    .contact-info .email{color:var(--muted);font-weight:600}
+
+    /* FOOTER */
+    footer{padding:36px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03)}
+
+    /* RESPONSIVE */
+    @media (max-width:1100px){.hero-grid{grid-template-columns:1fr 360px}.why-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}}
+    @media (max-width:820px){.hero-grid{grid-template-columns:1fr}.nav-links{display:none}.chairman{flex-direction:column}.why-grid{grid-template-columns:1fr}.academics{flex-direction:column}.hero-title{font-size:34px}}
+
+    /* small animations: elements fade in when .in-view is added */
+    .fade-up{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.2,1)}
+    .fade-up.in-view{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+
+<body>
+
+  <!-- removed fixed overlay for clearer hero -->
+
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo">I</div>
+        <div>
+          <h4>Iqra School Urdu Almel</h4>
+          <p>LKG — 10th • English &amp; Urdu</p>
+        </div>
+      </div>
+
+      <div class="nav-links" role="navigation" aria-label="primary">
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#why">Why Us</a>
+        <a href="#academics">Academics</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-card fade-up">
+              <h1 class="hero-title">A modern education rooted in <span class="accent">values &amp; excellence</span></h1>
+              <p class="hero-sub" style="margin-top:12px">Iqra School Urdu Almel offers holistic learning from LKG to 10th with English and Urdu medium instruction, experienced faculty and a caring campus environment.</p>
+              <div class="hero-cta" style="margin-top:20px">
+                <button class="btn primary" type="button">Schedule a Visit</button>
+                <a class="btn ghost" href="#contact">Admissions</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="hero-ill fade-up">
+              <img src="chairman.jpg" alt="Chairman portrait" loading="lazy"/>
+            </div>
+          </div>
+        </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CHAIRMAN -->
+    <section id="about" class="section-dark">
+      <div class="container">
+        <div class="chairman">
+          <div class="photo fade-up"><img src="chairman.jpg" alt="Chairman" style="width:100%;display:block" loading="lazy"/></div>
+          <div class="content fade-up" style="animation-delay:.06s">
+            <h2 class="section-title">Chairman's Message</h2>
+            <h3 style="margin:10px 0;color:var(--muted)">Mohammad Yusuf Tajoddin Benneshirur</h3>
+            <p>At Iqra School Urdu Almel we combine strong academic foundations with moral and Islamic values. Our goal is to develop confident, curious and responsible learners prepared for the challenges ahead.</p>
+
+            <div class="card-glass">
+              <strong>School Highlights</strong>
+              <ul style="margin:10px 0 0 16px;color:var(--muted)">
+                <li>Experienced teachers with modern pedagogy</li>
+                <li>Safe, nurturing environment</li>
+                <li>Holistic development: academics, faith &amp; extracurriculars</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why" class="section-dark">
+      <div class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="why-grid fade-up" style="animation-delay:.04s">
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z" fill="currentColor"/></svg>
+            </div>
+            <h3>Academic Excellence</h3>
+            <p>Robust curriculum and exam preparation for strong results and confidence.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="currentColor"/></svg>
+            </div>
+            <h3>Safe Campus</h3>
+            <p>Well-maintained facilities and attentive staff ensure student safety and wellbeing.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zM2 20a10 10 0 0120 0H2z" fill="currentColor"/></svg>
+            </div>
+            <h3>Experienced Staff</h3>
+            <p>Dedicated teachers with experience in modern and faith-based education methods.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zM13 21h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg>
+            </div>
+            <h3>Holistic Programs</h3>
+            <p>Co-curriculars, Quranic studies, sports and arts to build character and talents.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section id="academics" class="section-dark">
+      <div class="container">
+        <h2 class="section-title">Academics</h2>
+        <div class="academics fade-up" style="animation-delay:.04s">
+          <div class="info">
+            <p style="color:var(--muted)">We teach from LKG to 10th standard in both English and Urdu mediums. Our syllabus focuses on core subjects, language skills, mathematics and moral education.</p>
+            <div class="list" style="margin-top:14px">
+              <strong>Classes</strong>
+              <ul>
+                <li>LKG &amp; Kindergarten</li>
+                <li>Primary (1 - 5)</li>
+                <li>Middle (6 - 8)</li>
+                <li>Secondary (9 - 10)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="min-width:260px">
+            <div class="list">
+              <strong>Mediums</strong>
+              <ul>
+                <li>English Medium — Math, Science, English</li>
+                <li>Urdu Medium — Urdu, Islamiat, Social Studies</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-dark">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid fade-up" style="animation-delay:.04s">
+          <div class="contact-info">
+            <p style="color:var(--muted)"><strong>Address:</strong> Your School Address Here</p>
+            <p class="phone"><a href="tel:8281554822" style="color:#fff;text-decoration:none">8281554822</a></p>
+            <p class="email"><a href="mailto:iqraalmel@gmail.com" style="color:var(--muted);text-decoration:none">iqraalmel@gmail.com</a></p>
+          </div>
+
+          <div>
+            <form aria-label="Contact form">
+              <input type="text" name="name" placeholder="Full name" required>
+              <input type="email" name="email" placeholder="Email" required>
+              <textarea name="message" placeholder="Message"></textarea>
+              <div style="display:flex;gap:12px;margin-top:8px">
+                <button class="btn primary" type="submit">Send Message</button>
+                <a class="btn ghost" href="tel:8281554822">Call Admissions</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© 2026 Iqra School Urdu Almel</div>
+      <div style="color:var(--muted)">Built with care • All rights reserved</div>
+    </div>
+  </footer>
+
+  <script>
+  // Contact form: open mail client with prefilled subject and body (mailto)
+  document.addEventListener('DOMContentLoaded', function(){
+    // mailto handler
+    const form = document.querySelector('form[aria-label="Contact form"]');
+    if(form){
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = (form.querySelector('[name="name"]')||{}).value.trim();
+        const email = (form.querySelector('[name="email"]')||{}).value.trim();
+        const message = (form.querySelector('[name="message"]')||{}).value.trim();
+        const to = 'iqraalmel@gmail.com';
+        const subject = 'Admission Inquiry';
+        const bodyContent = `Name: ${name}\r\nEmail: ${email}\r\n\r\nMessage:\r\n${message}`;
+        const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyContent)}`;
+        window.location.href = mailto;
+      });
+    }
+
+    // scroll-based fade-in using IntersectionObserver
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+        }
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+  });
+  </script>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/918281554822" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;right:20px;bottom:20px;z-index:60;background:linear-gradient(135deg,#25D366,#128C7E);width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(2,6,23,0.5);text-decoration:none">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.88 11.88 0 0012 0C5.37 0 .02 5.37.02 12a11.6 11.6 0 001.6 5.66L0 24l6.6-1.66A11.88 11.88 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.18-6.2-3.48-8.52zM12 21.5a9.5 9.5 0 01-4.86-1.37l-.35-.22-3.92.99.99-3.83-.22-.35A9.5 9.5 0 1112 21.5z" fill="white"/><path d="M17.2 14.1c-.27-.13-1.6-.8-1.84-.89-.24-.08-.41-.13-.58.13-.17.27-.65.89-.8 1.07-.15.17-.3.2-.57.07-.27-.13-1.14-.42-2.17-1.34-.8-.72-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.31.41-.46.14-.15.18-.27.27-.45.09-.18.04-.34-.02-.47-.06-.13-.58-1.4-.8-1.9-.21-.47-.43-.41-.58-.42-.15 0-.32-.01-.49-.01-.17 0-.45.06-.69.34-.24.28-.92.9-.92 2.2 0 1.3.94 2.55 1.07 2.73.13.18 1.85 2.9 4.5 3.96 3 1.2 3.46.86 4.08.81.62-.05 1.98-.8 2.26-1.58.29-.78.29-1.45.2-1.59-.09-.14-.33-.22-.6-.35z" fill="white"/></svg>
+  </a>
+
+</body>
+</html>
+
